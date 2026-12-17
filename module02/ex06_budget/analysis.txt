@@ -1,0 +1,70 @@
+Discovery Piscine - AI Fundamentals — 42 Amman
+
+1. SPENDING BY CATEGORY
+
+| Category | 3 months ago | 2 months ago | Last month | Total |
+| -------- | ------------ | ------------ | ---------- | ----- |
+| Housing | €2,050.00 | €2,050.00 | €2,050.00 | €6,150.00 |
+| Food and groceries | €570.95 | €847.60 | €578.60 | €1,997.15 |
+| Transport | €224.40 | €268.80 | €224.40 | €717.60 |
+| Utilities | €180.40 | €187.10 | €173.60 | €541.10 |
+| Insurance | €134.00 | €134.00 | €134.00 | €402.00 |
+| Subscriptions | €80.97 | €80.97 | €113.96 | €275.90 |
+| Leisure and entertainment | €232.00 | €304.00 | €72.00 | €608.00 |
+| Education and children | €0.00 | €38.90 | €197.60 | €236.50 |
+| Health | €23.80 | €0.00 | €15.40 | €39.20 |
+| Moving expenses | €0.00 | €0.00 | €54.90 | €54.90 |
+| Other expenses | €0.00 | €0.00 | €0.00 | €0.00 |
+| Total | €3,496.52 | €3,911.37 | €3,614.46 | €11,022.35 |
+
+Calculation notes:
+- Only negative transactions are counted as spending; the six salary credits are income and are excluded from the spending table.
+- Monthly income is €6,000.00 (€2,600.00 Kuiper Stellar Transport + €3,400.00 Lumio), or €18,000.00 over three months.
+- Each expense is assigned once to one category. Parking, transport passes and fuel are classified as Transport; broadband and Plan X2 are Utilities; both home-related policies and Spacecar cover are Insurance.
+- Food and groceries includes Hyperion Supermarket and Light City Market. Education and children includes the school supplies, school canteen and Guide Bookshop transactions.
+- Monthly totals are the sum of all expense debits in that month. The three-month expense total is €3,496.52 + €3,911.37 + €3,614.46 = €11,022.35.
+
+2. ANOMALIES
+
+| Date | Label | Amount (€) | Problem |
+| ---- | ----- | ---------- | ------- |
+| 2 months ago, day 14 | CARD HYPERION SUPERMARKET | 132.40 (each of two debits) | Two identical debits appear on the same day for the same amount and merchant. This is a strong duplicate-payment indicator; verify the receipt and request a reversal if only one purchase occurred. |
+| 3 months ago, day 12; 2 months ago, day 12 | DD STREAMGALAXY | 12.99 each (two debits on each date) | Two identical monthly debits are recorded on the same day in each of these months. This suggests a duplicate subscription or billing, but account/subscription records should confirm whether two plans were intentionally held. |
+| Last month, day 12 | DD STREAMGALAXY | 15.99 | One StreamGalaxy debit increased from the recurring €12.99 amount to €15.99, while a separate €12.99 debit also remained. The €3.00 increase should be checked against a price-change notice or plan change. |
+| Each month, day 7 and day 8 | DD VOGON INSURANCE HOME; DD TOWEL INSURANCE HOME CONTENTS | 42.00 and 38.00 | Two separate home-related insurance debits recur monthly. They may cover different risks, so this is not proof of duplication; compare policy documents and insured risks before cancelling either. |
+| Last month, day 14 | DD GALACTIC PRIME MONTHLY SUBSCRIPTION | 29.99 | This subscription appears only in the latest month. Confirm whether it was intentionally started, whether it is a trial conversion, and whether it is wanted. |
+
+3. SAVINGS
+
+| Saving | Calculation | Gain over a year (€) |
+| ------ | ----------- | -------------------- |
+| Remove the apparent duplicate StreamGalaxy subscription | Cancel one of the recurring €12.99 charges: €12.99 × 12 | 155.88 |
+| Cancel Galactic Prime if it was not intentionally purchased or is not used | €29.99 × 12 | 359.88 |
+| End Zaphod Fitness Club after leaving Light City, if the membership is location-specific and cannot be used in Magrathea | €45.00 × 12 | 540.00 |
+| Total potential annual saving | (€12.99 + €29.99 + €45.00) × 12 | 1,055.76 |
+
+These are prospective savings, not confirmed refunds. The StreamGalaxy recommendation assumes one of the two monthly charges is unnecessary; confirm the account has only one intended plan before cancelling. The Galactic Prime saving applies only if the subscription is unwanted. The fitness saving applies only if the Light City membership will no longer be used or is not transferable.
+
+4. MONTHLY BUDGET ON MAGRATHEA
+
+| Item | Monthly amount (€) | Comment |
+| ---- | ------------------ | ------- |
+| Rent | 1,650.00 | Required new rent, including charges. |
+| Food and groceries | 665.72 | Estimate based on the three-month actual average: €1,997.15 ÷ 3. |
+| Transport | 123.20 | Estimate: fuel at the recent average of €83.20 plus €40.00 estimated local transport. Remove the Light City transport passes. |
+| Electricity | 95.37 | Estimate based on the three-month actual average (€286.10 ÷ 3); actual Magrathea bill may differ. |
+| Broadband and mobile plan | 85.00 | Keep both ongoing services at the current statement amounts (€35.00 + €50.00), subject to provider availability after the move. |
+| Insurance | 134.00 | Retain both home-related policies (€42.00 + €38.00) and Spacecar insurance (€54.00) provisionally; review possible overlap rather than assuming one is unnecessary. |
+| Subscriptions | 22.98 | Keep one StreamGalaxy plan at €12.99 and Babel Music at €9.99; remove the duplicate StreamGalaxy charge and Galactic Prime. |
+| Leisure and entertainment | 100.00 | Planning estimate; lower than the historical average because recent leisure spending varied and the household is moving. |
+| Education and children | 100.00 | Planning estimate for the children's ongoing school needs; remove the Light City school canteen charge and replace it with a location-neutral allowance. |
+| Health | 20.00 | Planning estimate informed by the recent pharmacy transactions; allow for variable needs. |
+| Other household expenses | 50.00 | Planning allowance for small unclassified or irregular household costs. |
+| Total | 3,046.27 | Forecast monthly expenses on Magrathea. |
+
+Forecast assumptions and exclusions:
+- The Light City Residence Parking (€60.00), Light City Transport Pass X2 (€96.00), Zaphod Fitness Club Light City (€45.00), Light City School Canteen (€110.00), and Light City-specific market/pharmacy merchants are not carried forward as named expenses. Food and health needs remain covered by the ongoing estimates above.
+- The forecast does not include the one-off Brico-Stellar moving boxes charge (€54.90).
+- No separate rent-related charge is added because the new €1,650 rent already includes charges.
+- Electricity, groceries, fuel, insurance, telecoms and subscriptions are grounded in statement amounts or averages; local transport, leisure, education, health and other household allowances are estimates, not transactions from the CSV.
+- Monthly household income is €6,000.00. Against forecast expenses of €3,046.27, the indicative monthly amount remaining is €2,953.73 before any costs not represented in the statements or this forecast.

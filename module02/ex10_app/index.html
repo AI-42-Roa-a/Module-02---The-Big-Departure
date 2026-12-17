@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Lumio Move Planner</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #68738a;
+      --line: #e5e9f1;
+      --surface: #ffffff;
+      --page: #f5f7fb;
+      --primary: #5b63d9;
+      --primary-dark: #454dc0;
+      --soft: #eef0ff;
+      --success: #16845b;
+      --danger: #c34555;
+      --shadow: 0 12px 34px rgba(31, 42, 75, .07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(91, 99, 217, .09), transparent 28rem),
+        var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      width: min(100% - 32px, 900px);
+      margin: 0 auto;
+      padding: 42px 0 56px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: .83rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--primary);
+      color: white;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.15rem);
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+
+    .intro {
+      margin: 12px 0 28px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .countdown-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(22px, 5vw, 34px);
+      border-radius: 24px;
+      background: linear-gradient(125deg, #242b58, #515ac5);
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(51, 59, 139, .2);
+    }
+
+    .countdown-card::after {
+      position: absolute;
+      right: -65px;
+      bottom: -125px;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      color: rgba(255,255,255,.75);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .countdown-card h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      letter-spacing: -.025em;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      width: min(100%, 550px);
+      margin-top: 25px;
+    }
+
+    .time-unit {
+      padding: 15px 8px 12px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 15px;
+      background: rgba(255,255,255,.09);
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .time-number {
+      display: block;
+      font-size: clamp(1.65rem, 5vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255,255,255,.75);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .countdown-note {
+      margin: 17px 0 0;
+      color: rgba(255,255,255,.76);
+      font-size: .88rem;
+    }
+
+    .tasks-card {
+      margin-top: 25px;
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid rgba(229,233,241,.9);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -.035em;
+    }
+
+    .section-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .task-count {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-size: .78rem;
+      font-weight: 750;
+    }
+
+    .progress-area { margin: 24px 0 22px; }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    .progress-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #edf0f6;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7279ec, #4e56c9);
+      transition: width .25s ease;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .add-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #fbfcfe;
+      color: var(--ink);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .add-form input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(91,99,217,.13);
+    }
+
+    .add-button {
+      padding: 0 19px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 750;
+      transition: background .2s, transform .2s;
+    }
+
+    .add-button:hover { background: var(--primary-dark); }
+    .add-button:active { transform: translateY(1px); }
+
+    .task-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 12px 12px 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .task-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .task-text {
+      min-width: 0;
+      flex: 1;
+      overflow-wrap: anywhere;
+      font-size: .95rem;
+    }
+
+    .task-item.completed .task-text {
+      color: #8992a5;
+      text-decoration: line-through;
+    }
+
+    .delete-button {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #8b94a6;
+      cursor: pointer;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .delete-button:hover {
+      background: #fff0f1;
+      color: var(--danger);
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      border: 1px dashed #d9deea;
+      border-radius: 13px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .list-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 15px;
+    }
+
+    .text-button {
+      padding: 7px 3px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .text-button:hover { color: var(--primary-dark); }
+    .text-button:disabled { cursor: not-allowed; opacity: .4; }
+
+    .storage-note {
+      margin: 18px 2px 0;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(91,99,217,.35);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 540px) {
+      .page { width: min(100% - 22px, 900px); padding-top: 25px; }
+      .intro { font-size: .94rem; }
+      .countdown { gap: 7px; }
+      .time-unit { padding: 12px 4px 10px; border-radius: 12px; }
+      .time-label { font-size: .62rem; letter-spacing: .04em; }
+      .add-form { flex-direction: column; }
+      .add-button { min-height: 46px; }
+      .section-heading { align-items: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span>Lumio · Moving home</span>
+    </div>
+
+    <header>
+      <h1>Let’s make the move<br>feel manageable.</h1>
+      <p class="intro">One clear plan, one task at a time. Your move-day countdown starts here.</p>
+    </header>
+
+    <section class="countdown-card" aria-labelledby="countdown-title">
+      <p class="eyebrow">The big day is getting closer</p>
+      <h2 id="countdown-title">Moving day · January 21, 2027</h2>
+      <div class="countdown" aria-label="Time remaining until moving day">
+        <div class="time-unit"><span class="time-number" id="days">--</span><span class="time-label">Days</span></div>
+        <div class="time-unit"><span class="time-number" id="hours">--</span><span class="time-label">Hours</span></div>
+        <div class="time-unit"><span class="time-number" id="minutes">--</span><span class="time-label">Minutes</span></div>
+        <div class="time-unit"><span class="time-number" id="seconds">--</span><span class="time-label">Seconds</span></div>
+      </div>
+      <p class="countdown-note" id="countdown-note">Countdown to 8:00 AM, using your device’s local time.</p>
+    </section>
+
+    <section class="tasks-card" aria-labelledby="tasks-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="tasks-title">Your moving checklist</h2>
+          <p>Small steps add up to a smooth move.</p>
+        </div>
+        <span class="task-count" id="task-count">0 tasks</span>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-labels">
+          <span>Moving progress</span>
+          <span id="progress-percent">0% complete</span>
+        </div>
+        <div class="progress-track" id="progress-track" role="progressbar"
+             aria-label="Completed tasks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <form class="add-form" id="task-form">
+        <input id="task-input" type="text" maxlength="160"
+               placeholder="Add a task, e.g. Pack the kitchen"
+               aria-label="New task" autocomplete="off" required>
+        <button class="add-button" type="submit">＋ Add task</button>
+      </form>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state">
+        Your checklist is empty. Add your first moving task above.
+      </div>
+
+      <div class="list-footer">
+        <button class="text-button" id="untick-all" type="button" disabled>Untick all</button>
+      </div>
+    </section>
+
+    <p class="storage-note">Your checklist is saved in this browser automatically.</p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "lumio-move-planner-tasks-v1";
+    // JavaScript months are zero-based: 0 = January. This is 8:00 AM in local time.
+    const MOVE_DATE = new Date(2027, 0, 21, 8, 0, 0, 0);
+
+    const elements = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      countdownNote: document.getElementById("countdown-note"),
+      form: document.getElementById("task-form"),
+      input: document.getElementById("task-input"),
+      list: document.getElementById("task-list"),
+      empty: document.getElementById("empty-state"),
+      count: document.getElementById("task-count"),
+      percent: document.getElementById("progress-percent"),
+      progressTrack: document.getElementById("progress-track"),
+      progressFill: document.getElementById("progress-fill"),
+      untickAll: document.getElementById("untick-all")
+    };
+
+    let tasks = loadTasks();
+
+    function loadTasks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return [];
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .filter(task => task && typeof task.text === "string" && typeof task.completed === "boolean")
+          .map(task => ({
+            id: typeof task.id === "string" ? task.id : createId(),
+            text: task.text.slice(0, 160),
+            completed: task.completed
+          }));
+      } catch (error) {
+        console.warn("Could not load saved tasks:", error);
+        return [];
+      }
+    }
+
+    function saveTasks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      } catch (error) {
+        console.warn("Could not save tasks in this browser:", error);
+      }
+    }
+
+    function createId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return Date.now().toString(36) + Math.random().toString(36).slice(2);
+    }
+
+    function updateCountdown() {
+      const remaining = MOVE_DATE.getTime() - Date.now();
+
+      if (remaining <= 0) {
+        elements.days.textContent = "0";
+        elements.hours.textContent = "00";
+        elements.minutes.textContent = "00";
+        elements.seconds.textContent = "00";
+        elements.countdownNote.textContent = remaining > -1000
+          ? "It’s moving day! Your countdown has reached 8:00 AM."
+          : "Moving day has arrived. You’ve got this!";
+        return;
+      }
+
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      elements.days.textContent = String(days);
+      elements.hours.textContent = String(hours).padStart(2, "0");
+      elements.minutes.textContent = String(minutes).padStart(2, "0");
+      elements.seconds.textContent = String(seconds).padStart(2, "0");
+    }
+
+    function renderTasks() {
+      elements.list.replaceChildren();
+
+      tasks.forEach(task => {
+        const item = document.createElement("li");
+        item.className = "task-item" + (task.completed ? " completed" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.setAttribute("aria-label", "Mark " + task.text + " as completed");
+        checkbox.addEventListener("change", () => {
+          task.completed = checkbox.checked;
+          saveTasks();
+          renderTasks();
+        });
+
+        const text = document.createElement("span");
+        text.className = "task-text";
+        text.textContent = task.text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "×";
+        deleteButton.setAttribute("aria-label", "Delete task: " + task.text);
+        deleteButton.addEventListener("click", () => {
+          tasks = tasks.filter(savedTask => savedTask.id !== task.id);
+          saveTasks();
+          renderTasks();
+        });
+
+        item.append(checkbox, text, deleteButton);
+        elements.list.append(item);
+      });
+
+      const total = tasks.length;
+      const completed = tasks.filter(task => task.completed).length;
+      const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      elements.count.textContent = total + (total === 1 ? " task" : " tasks");
+      elements.percent.textContent = percentage + "% complete";
+      elements.progressFill.style.width = percentage + "%";
+      elements.progressTrack.setAttribute("aria-valuenow", String(percentage));
+      elements.empty.hidden = total > 0;
+      elements.untickAll.disabled = total === 0 || completed === 0;
+    }
+
+    elements.form.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = elements.input.value.trim();
+      if (!text) {
+        elements.input.focus();
+        return;
+      }
+
+      tasks.push({ id: createId(), text, completed: false });
+      saveTasks();
+      renderTasks();
+      elements.form.reset();
+      elements.input.focus();
+    });
+
+    elements.untickAll.addEventListener("click", () => {
+      tasks = tasks.map(task => ({ ...task, completed: false }));
+      saveTasks();
+      renderTasks();
+    });
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+    renderTasks();
+  </script>
+</body>
+</html>
